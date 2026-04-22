@@ -179,20 +179,60 @@ app.post("/analyze", upload.array("resume", 20), async (req, res) => {
           console.log("SHORTLISTED:", parsedResult.shortlisted);
 
           if (parsedResult.shortlisted === true) {
-            await transporter.sendMail({
-              from: "Resume AI <nsurendar483@gmail.com>",
-              to: candidateEmail,
-              subject: "Application Status",
-              text: "Congratulations! Your resume has been shortlisted."
-            });
-          } else {
-            await transporter.sendMail({
-              from: "Resume AI <nsurendar483@gmail.com>",
-              to: candidateEmail,
-              subject: "Application Status",
-              text: "We regret to inform you that you are not shortlisted."
-            });
-          }
+  await transporter.sendMail({
+    from: "Resume AI <nsurendar483@gmail.com>",
+    to: candidateEmail,
+    subject: "Application Status",
+    html: `
+      <p>Dear Candidate,</p>
+
+      <p>
+        We are pleased to inform you that your profile has been carefully reviewed,
+        and we are impressed with your qualifications and experience.
+      </p>
+
+      <p>
+        <b>Congratulations!</b> You have been shortlisted for the next stage of our selection process.
+      </p>
+
+      <p>
+        Our team will contact you shortly with further details. In the meantime,
+        we encourage you to prepare and stay updated.
+      </p>
+
+      <p>Best regards,<br>HR Team</p>
+    `
+  });
+
+} else {
+  await transporter.sendMail({
+    from: "Resume AI <nsurendar483@gmail.com>",
+    to: candidateEmail,
+    subject: "Application Status",
+    html: `
+      <p>Dear Candidate,</p>
+
+      <p>
+        Thank you for taking the time to apply and share your resume with us.
+        We truly appreciate your interest in joining our organization.
+      </p>
+
+      <p>
+        After careful consideration, we regret to inform you that your profile
+        has not been shortlisted at this time.
+      </p>
+
+      <p>
+        However, we encourage you to continue improving your skills and
+        applying for future opportunities with us.
+      </p>
+
+      <p>We wish you all the best for your career.</p>
+
+      <p>Best regards,<br>HR Team</p>
+    `
+  });
+}
 
         } catch (err) {
           console.log("MAIL ERROR:", err);
